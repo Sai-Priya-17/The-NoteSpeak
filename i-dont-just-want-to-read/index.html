@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NoteSpeak Teacher</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" type="module" defer></script>
+  </head>
+  <body>
+    <section class="auth-screen" id="authScreen" aria-label="Account access">
+      <div class="auth-card">
+        <p class="eyebrow">NoteSpeak Teacher</p>
+        <h1>Sign in to your notes.</h1>
+        <div class="auth-tabs" role="tablist" aria-label="Account mode">
+          <button class="auth-tab active" id="loginTab" type="button">Login</button>
+          <button class="auth-tab" id="registerTab" type="button">Register</button>
+        </div>
+        <form id="authForm" class="auth-form">
+          <input id="authName" type="text" placeholder="Name" autocomplete="name" />
+          <input id="authEmail" type="email" placeholder="Email" autocomplete="email" required />
+          <input id="authPassword" type="password" placeholder="Password" autocomplete="current-password" required minlength="4" />
+          <button class="auth-submit" type="submit">Login</button>
+          <p id="authMessage" class="auth-message">Your account is saved only in this browser.</p>
+        </form>
+        <section class="auth-about" aria-label="About this website">
+          <div class="auth-about-header">
+            <span class="mini-board" aria-hidden="true">Aa</span>
+            <div>
+              <p class="eyebrow">About this website</p>
+              <h2>Study notes that speak like a teacher.</h2>
+            </div>
+          </div>
+          <p>NoteSpeak helps you upload PDFs or paste notes, then listens with you sentence by sentence, pausing just enough for writing and revision.</p>
+          <div class="auth-about-grid">
+            <article>
+              <strong>Listen slowly</strong>
+              <span>Teacher-style dictation with repeat controls.</span>
+            </article>
+            <article>
+              <strong>Remember faster</strong>
+              <span>Short notes pull out important points.</span>
+            </article>
+            <article>
+              <strong>Keep organised</strong>
+              <span>Save notes with tags, categories, and search.</span>
+            </article>
+            <article>
+              <strong>Use your voice</strong>
+              <span>Record audio or turn speech into notes.</span>
+            </article>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <main class="app-shell">
+      <aside class="side-panel" aria-label="Student side panel">
+        <section class="side-section profile-section">
+          <div class="avatar" id="sideAvatar" aria-hidden="true">N</div>
+          <div>
+            <p class="eyebrow">About me</p>
+            <h2 id="sideUserName">Guest student</h2>
+            <span id="sideEmail">Sign in to save your study space</span>
+          </div>
+          <textarea id="sideBio" placeholder="Write a small study goal or about me note. Example: I am preparing biology chapters and want slow dictation practice."></textarea>
+        </section>
+
+        <section class="side-section">
+          <div class="side-heading">
+            <h2>Study snapshot</h2>
+            <span id="sideActiveNote">No note open</span>
+          </div>
+          <div class="metric-grid">
+            <div class="metric">
+              <strong id="sideNoteCount">0</strong>
+              <span>Notes</span>
+            </div>
+            <div class="metric">
+              <strong id="sideSentenceCount">0</strong>
+              <span>Sentences</span>
+            </div>
+            <div class="metric">
+              <strong id="sideAttachmentCount">0</strong>
+              <span>Audio</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="side-section">
+          <div class="side-heading">
+            <h2>Quick actions</h2>
+            <span>Fast study tools</span>
+          </div>
+          <div class="side-actions">
+            <button type="button" id="sideNewNote">New note</button>
+            <button type="button" id="sideSearchNotes">Search notes</button>
+            <button type="button" id="sideShortNotes">Short notes</button>
+            <button type="button" id="sideStartDictation">Start dictation</button>
+          </div>
+        </section>
+
+        <section class="side-section">
+          <div class="side-heading">
+            <h2>Organise</h2>
+            <span>Categories and tags</span>
+          </div>
+          <div class="chip-wrap" id="sideCategoryList"></div>
+          <div class="chip-wrap muted-chips" id="sideTagList"></div>
+        </section>
+      </aside>
+
+      <section class="workspace" aria-label="NoteSpeak dictation workspace">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">NoteSpeak Teacher</p>
+            <h1>Turn notes into slow classroom dictation.</h1>
+          </div>
+          <div class="top-actions">
+            <button class="logout-button" id="sideToggle" type="button" aria-pressed="false">Hide panel</button>
+            <div class="status-pill" id="userPill">Guest</div>
+            <button class="logout-button" id="logoutButton" type="button">Logout</button>
+            <div class="status-pill" id="statusText">Ready</div>
+          </div>
+        </header>
+
+        <div class="layout">
+          <section class="input-panel" aria-label="Input notes">
+            <div class="panel-heading">
+              <h2>Your material</h2>
+              <span id="sourceLabel">Paste text or upload a PDF</span>
+            </div>
+
+            <div class="note-fields">
+              <input id="noteTitle" type="text" placeholder="Note title" aria-label="Note title" />
+              <input id="noteCategory" type="text" placeholder="Category" aria-label="Category" />
+              <input id="noteTags" type="text" placeholder="Tags: exam, biology, chapter 2" aria-label="Tags" />
+            </div>
+
+            <label class="upload-box" for="pdfInput">
+              <input id="pdfInput" type="file" accept="application/pdf" />
+              <span class="upload-icon" aria-hidden="true">+</span>
+              <span>
+                <strong>Upload PDF</strong>
+                <small>Text-based PDFs work best</small>
+              </span>
+            </label>
+
+            <textarea id="notesInput" placeholder="Paste your notes here. Example: Photosynthesis is the process by which plants make food. Chlorophyll captures sunlight. The plant uses water and carbon dioxide to make glucose."></textarea>
+
+            <div class="utility-row">
+              <button class="text-button" id="sampleButton" type="button">Use sample</button>
+              <button class="text-button danger" id="clearButton" type="button">Clear</button>
+            </div>
+          </section>
+
+          <section class="teacher-panel" aria-label="Teacher playback controls">
+            <div class="teacher-board">
+              <div class="board-meta">
+                <span id="progressText">0 of 0 sentences</span>
+                <span id="pauseText">Pause: 3s</span>
+              </div>
+              <p class="current-label">Current sentence</p>
+              <div class="current-sentence" id="currentSentence">Add notes, then press Start Dictation.</div>
+            </div>
+
+            <div class="controls" aria-label="Dictation controls">
+              <div class="top-control-row">
+                <label class="select-label" for="voiceSelect">
+                  <span>Human teacher voice</span>
+                  <select id="voiceSelect"></select>
+                </label>
+                <button class="mode-toggle" id="themeToggle" type="button" aria-pressed="false">Dark mode</button>
+              </div>
+
+              <div class="control-group speed-group">
+                <span class="group-label">Dictation speed</span>
+                <div class="segmented" role="radiogroup" aria-label="Dictation speed">
+                  <button type="button" class="speed-option active" data-speed="verySlow" role="radio" aria-checked="true">Very slow</button>
+                  <button type="button" class="speed-option" data-speed="slow" role="radio" aria-checked="false">Slow</button>
+                  <button type="button" class="speed-option" data-speed="normal" role="radio" aria-checked="false">Normal</button>
+                </div>
+              </div>
+
+              <div class="control-grid">
+                <button class="icon-button primary" id="playButton" type="button" title="Start dictation" aria-label="Start dictation">
+                  <span aria-hidden="true">&#9658;</span>
+                </button>
+                <button class="icon-button" id="pauseButton" type="button" title="Pause" aria-label="Pause">
+                  <span aria-hidden="true">II</span>
+                </button>
+                <button class="icon-button" id="prevButton" type="button" title="Previous sentence" aria-label="Previous sentence">
+                  <span aria-hidden="true">&lt;</span>
+                </button>
+                <button class="icon-button" id="nextButton" type="button" title="Next sentence" aria-label="Next sentence">
+                  <span aria-hidden="true">&gt;</span>
+                </button>
+                <button class="wide-button" id="repeatButton" type="button">Repeat sentence</button>
+                <button class="wide-button" id="restartButton" type="button">Restart lesson</button>
+              </div>
+
+              <label class="slider-row" for="pauseSlider">
+                <span>Writing pause</span>
+                <input id="pauseSlider" type="range" min="0.5" max="5" value="1.5" step="0.5" />
+              </label>
+
+              <div class="action-grid">
+                <button class="action-button" id="saveNoteButton" type="button">Save note</button>
+                <button class="action-button" id="shareButton" type="button">Share</button>
+                <button class="action-button" id="shortNotesButton" type="button">Make short notes</button>
+                <button class="action-button" id="speechTextButton" type="button">Speech to text</button>
+                <button class="action-button" id="recordButton" type="button">Record voice</button>
+                <label class="action-button file-action" for="audioInput">Attach audio</label>
+                <input id="audioInput" type="file" accept="audio/*" />
+                <button class="action-button" id="exportAudioButton" type="button">Audio export</button>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <section class="study-tools" aria-label="Saved notes and short notes">
+          <div class="library-panel">
+            <div class="panel-heading">
+              <h2>Saved notes</h2>
+              <span id="saveHint">Stored in this browser</span>
+            </div>
+            <input id="searchInput" class="search-input" type="search" placeholder="Search notes, tags, categories" aria-label="Search saved notes" />
+            <div id="notesLibrary" class="notes-library"></div>
+          </div>
+
+          <div class="library-panel">
+            <div class="panel-heading">
+              <h2>Short notes</h2>
+              <span>Key points to remember</span>
+            </div>
+            <div id="shortNotes" class="short-notes">Press Make short notes after adding your material.</div>
+            <div class="panel-heading audio-heading">
+              <h2>Voice attachments</h2>
+              <span id="recordingStatus">No recording</span>
+            </div>
+            <div id="audioList" class="audio-list"></div>
+          </div>
+        </section>
+
+        <section class="sentence-list" aria-label="Sentence queue">
+          <div class="panel-heading">
+            <h2>Lesson queue</h2>
+            <span id="queueHint">Sentences appear here after you add notes</span>
+          </div>
+          <ol id="sentenceList"></ol>
+        </section>
+      </section>
+    </main>
+  </body>
+</html>
